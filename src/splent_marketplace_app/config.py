@@ -31,7 +31,7 @@ class _SiteConfig:
         "Search, inspect and install with one command."
     )
     SITE_SOCIAL = [
-        {"network": "GitHub", "href": "https://github.com/splent-io"},
+        {"network": "Source", "href": "https://git.splent.io/splent-io"},
         {"network": "splent.io", "href": "https://splent.io"},
         {"network": "Docs", "href": "https://docs.splent.io"},
     ]
