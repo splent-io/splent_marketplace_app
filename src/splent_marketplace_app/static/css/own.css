@@ -238,8 +238,43 @@ a:hover {
 }
 
 .topbar-user__name {
+    display: inline-block;
+    max-width: 18rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
     font-size: 0.82rem;
     font-weight: 500;
+}
+
+/* On a phone the site name and the address share one row with the menu
+   button. Each may shrink and ends in an ellipsis, so a long address no
+   longer runs off the right edge of the screen. */
+.topbar .navbar-collapse,
+.topbar .navbar-nav,
+.topbar-user {
+    min-width: 0;
+}
+
+@media (max-width: 575.98px) {
+    .topbar-site {
+        min-width: 0;
+        white-space: nowrap;
+    }
+
+    .topbar-site span {
+        display: inline-block;
+        max-width: 8rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+
+    .topbar-user__name {
+        max-width: 7.5rem;
+    }
 }
 
 /* ── Main Content Area ─────────────────────────────────────────────────── */
@@ -551,10 +586,47 @@ a:hover {
     background: var(--s-primary-soft) !important;
 }
 
+/* A table wider than its box scrolls inside it rather than being cut off at
+   the edge, which hid the last columns (the actions among them) on a phone.
+   The edge with more to see carries a soft shadow: the two "local" layers
+   travel with the content and cover the shadows once an end is reached, the
+   two "scroll" layers stay at the edges. The cells are transparent, so the
+   shadow shows through the rows. */
 .table-responsive {
     border: 1px solid var(--s-border) !important;
     border-radius: var(--s-radius) !important;
-    overflow: hidden;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    background:
+        linear-gradient(to right, var(--s-surface) 30%, transparent) left center / 40px 100% no-repeat local,
+        linear-gradient(to left, var(--s-surface) 30%, transparent) right center / 40px 100% no-repeat local,
+        linear-gradient(to right, rgba(15, 23, 42, 0.16), transparent) left center / 16px 100% no-repeat scroll,
+        linear-gradient(to left, rgba(15, 23, 42, 0.16), transparent) right center / 16px 100% no-repeat scroll,
+        var(--s-surface);
+}
+
+/* A scrollbar that can be seen, where the platform draws one. */
+.table-responsive {
+    scrollbar-width: thin;
+    scrollbar-color: var(--s-text-muted) transparent;
+}
+
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: var(--s-text-muted);
+    border-radius: 999px;
+}
+
+/* Bootstrap paints stripes and hover with an opaque inset shadow on every
+   cell, which hid the scroll shadow on those rows. The same tints, see
+   through. */
+.table-responsive > .table {
+    --bs-table-striped-bg: rgba(15, 23, 42, 0.025);
+    --bs-table-hover-bg: rgba(15, 23, 42, 0.04);
 }
 
 /* ── Alerts ─────────────────────────────────────────────────────────────── */

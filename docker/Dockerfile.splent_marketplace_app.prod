@@ -33,6 +33,16 @@ COPY splent_framework/ splent_framework/
 RUN find splent_marketplace_app/docker -maxdepth 1 -name '.env*' ! -name '*.example' \
         \( -type f -o -type l \) -delete
 
+# The SPL's UVL model. The framework orders features, and their migrations,
+# by its constraints and looks for it in .splent_cache/spls/, which the build
+# context leaves out. product:build stages it in docker/spl/ as a cache entry,
+# and this puts it where the framework and the CLI look. Without it every boot
+# warns that features load in pyproject.toml order.
+RUN if [ -d splent_marketplace_app/docker/spl ]; then \
+        mkdir -p .splent_cache/spls && \
+        cp -R splent_marketplace_app/docker/spl/. .splent_cache/spls/; \
+    fi
+
 ENV PIP_ROOT_USER_ACTION=ignore
 
 # Install SPLENT CLI first (needed for feature:pip-install).
@@ -88,7 +98,9 @@ RUN pip install --no-cache-dir gunicorn
 FROM python:3.13-slim
 WORKDIR /workspace
 
-# Minimal runtime dependencies
+# Minimal runtime dependencies. mariadb-client provides mariadb and
+# mariadb-dump, which splent db:dump, db:restore and db:console run inside
+# this container.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     mariadb-client \
     curl \
