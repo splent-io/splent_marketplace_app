@@ -277,6 +277,14 @@ a:hover {
     }
 }
 
+/* On the narrowest phones the language switch and the address do not both
+   fit beside the site name, so the account menu keeps only its icon. */
+@media (max-width: 420px) {
+    .topbar-user__name {
+        display: none;
+    }
+}
+
 /* ── Main Content Area ─────────────────────────────────────────────────── */
 
 .main {
@@ -818,7 +826,7 @@ a:hover {
 .footer {
     background: transparent !important;
     border-top: 1px solid var(--s-border) !important;
-    padding: 0.75rem 0 !important;
+    padding: 0.75rem 1rem !important;
     font-size: 0.78rem !important;
     color: var(--s-text-muted) !important;
 }

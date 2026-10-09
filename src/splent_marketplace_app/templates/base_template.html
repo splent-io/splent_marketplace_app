@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ html_lang | default('en') }}">
 
 <head>
     <meta charset="utf-8">
@@ -9,7 +9,7 @@
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
 
-    <title>{% block title %}{{ SPLENT_APP }}{% endblock %}</title>
+    <title>{% block title %}{{ config.SITE_NAME or SPLENT_APP }}{% endblock %}</title>
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
@@ -31,7 +31,7 @@
         <div class="sidebar-content js-simplebar">
 
             <a class="sidebar-brand" href="/">
-                {{ SPLENT_APP }}
+                {{ config.SITE_NAME or SPLENT_APP }}
             </a>
 
             <ul class="sidebar-nav">
@@ -131,7 +131,7 @@
                 <div class="row text-muted">
                     <div class="col-6 text-start">
                         <p class="mb-0">
-                            {{ SPLENT_APP }}
+                            {{ config.SITE_NAME or SPLENT_APP }}
                         </p>
                     </div>
                     <div class="col-6 text-end">
