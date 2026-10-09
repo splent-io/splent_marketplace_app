@@ -25,16 +25,16 @@ core = [
 [tool.splent]
 cli_version = "1.14.0"
 features = [
-    "splent_io/splent_feature_theme@v0.2.1",
-    "splent_io/splent_feature_settings@v0.2.1",
-    "splent_io/splent_feature_auth@v1.6.2",
-    "splent_io/splent_feature_session_filesystem@v1.1.1",
-    "splent_io/splent_feature_configurator@v0.1.0",
-    "splent_io/splent_feature_skin_store@v0.1.1",
-    "splent_io/splent_feature_signup@v0.1.0",
-    "splent_io/splent_feature_marketplace@v0.2.0",
-    "splent_io/splent_feature_admin@v1.1.1",
-    "splent_io/splent_feature_apikeys@v0.1.1",
+    "splent_io/splent_feature_theme@v0.12.1",
+    "splent_io/splent_feature_settings@v0.4.0",
+    "splent_io/splent_feature_auth@v1.18.0",
+    "splent_io/splent_feature_session_filesystem@v1.1.2",
+    "splent_io/splent_feature_configurator@v0.1.2",
+    "splent_io/splent_feature_skin_store@v0.1.2",
+    "splent_io/splent_feature_signup@v0.1.1",
+    "splent_io/splent_feature_marketplace@v0.2.1",
+    "splent_io/splent_feature_admin@v1.5.0",
+    "splent_io/splent_feature_apikeys@v0.1.2",
     "splent_io/splent_feature_spl_registry@v0.2.0",
 ]
 features_dev = []
@@ -61,6 +61,12 @@ doi = "10.5281/zenodo.21610309"
 concept_doi = ""
 version = ""
 file = "marketplace_spl.uvl"
+
+[tool.splent.config]
+# Read once, by auth's role migration. Developers sign up here on their own,
+# so the accounts that exist before roles appear become plain users. Promote
+# the staff afterwards with splent feature:auth set-role <email> admin.
+AUTH_MIGRATION_LEGACY_ROLE = "user"
 
 [tool.setuptools.package-dir]
 "" = "src"
