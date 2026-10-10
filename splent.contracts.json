@@ -1,0 +1,227 @@
+{
+  "format": 1,
+  "features": {
+    "splent_feature_theme": {
+      "entry": "splent_io/splent_feature_theme@v0.13.0",
+      "extensible": {
+        "services": [],
+        "templates": [
+          "blocks/breadcrumb.html",
+          "blocks/hero.html",
+          "errors/404.html",
+          "errors/500.html",
+          "public_base.html",
+          "theme/admin/appearance.html",
+          "theme/admin/menus.html",
+          "theme/index.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "layout.body_start",
+          "layout.footer",
+          "layout.head",
+          "layout.hero",
+          "layout.nav",
+          "layout.nav.end",
+          "layout.scripts"
+        ],
+        "routes": true
+      }
+    },
+    "splent_feature_settings": {
+      "entry": "splent_io/splent_feature_settings@v0.4.2",
+      "extensible": {
+        "services": [
+          "SettingsService"
+        ],
+        "templates": [
+          "settings/admin/feature.html",
+          "settings/admin/index.html",
+          "settings/index.html"
+        ],
+        "models": [
+          "Setting"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": true
+      }
+    },
+    "splent_feature_auth": {
+      "entry": "splent_io/splent_feature_auth@v1.19.1",
+      "extensible": {
+        "services": [
+          "AuthenticationService"
+        ],
+        "templates": [
+          "auth/admin/user_form.html",
+          "auth/admin/users.html",
+          "auth/login_form.html",
+          "auth/my_account.html",
+          "hooks/anonymous_sidebar_items.html",
+          "hooks/authenticated_sidebar_items.html",
+          "hooks/footer_login.html",
+          "hooks/my_account_sidebar_item.html",
+          "hooks/navbar_anonymous.html",
+          "hooks/navbar_authenticated.html",
+          "hooks/public_nav.html",
+          "hooks/users_sidebar_item.html"
+        ],
+        "models": [
+          "ThrottleFailure",
+          "User"
+        ],
+        "hooks": [
+          "admin.bar.context",
+          "auth.login.form_footer",
+          "layout.anonymous_sidebar",
+          "layout.authenticated_sidebar",
+          "layout.footer",
+          "layout.nav.end",
+          "layout.navbar.anonymous",
+          "layout.navbar.authenticated",
+          "layout.scripts"
+        ],
+        "routes": true
+      }
+    },
+    "splent_feature_session_filesystem": {
+      "entry": "splent_io/splent_feature_session_filesystem@v1.2.0",
+      "extensible": {
+        "services": [],
+        "templates": [],
+        "models": [],
+        "hooks": [],
+        "routes": true
+      }
+    },
+    "splent_feature_configurator": {
+      "entry": "splent_io/splent_feature_configurator@v0.2.0",
+      "extensible": {
+        "services": [
+          "ConfiguratorService"
+        ],
+        "templates": [
+          "configurator/configure.html",
+          "configurator/index.html"
+        ],
+        "models": [],
+        "hooks": [],
+        "routes": true
+      }
+    },
+    "splent_feature_skin_store": {
+      "entry": "splent_io/splent_feature_skin_store@v0.2.0",
+      "extensible": {
+        "services": [],
+        "templates": [],
+        "models": [],
+        "hooks": [
+          "layout.nav.end"
+        ],
+        "routes": true
+      }
+    },
+    "splent_feature_signup": {
+      "entry": "splent_io/splent_feature_signup@v0.2.0",
+      "extensible": {
+        "services": [],
+        "templates": [
+          "hooks/login_footer.html",
+          "hooks/navbar_signup.html",
+          "hooks/sidebar_signup.html",
+          "signup/signup_form.html"
+        ],
+        "models": [],
+        "hooks": [
+          "auth.login.form_footer",
+          "layout.anonymous_sidebar",
+          "layout.navbar.anonymous",
+          "signup.form_footer"
+        ],
+        "routes": true
+      }
+    },
+    "splent_feature_marketplace": {
+      "entry": "splent_io/splent_feature_marketplace@v0.3.1",
+      "extensible": {
+        "services": [
+          "MarketplaceService"
+        ],
+        "templates": [
+          "marketplace/detail.html",
+          "marketplace/index.html",
+          "marketplace/publish.html",
+          "marketplace/spls.html"
+        ],
+        "models": [],
+        "hooks": [],
+        "routes": true
+      }
+    },
+    "splent_feature_admin": {
+      "entry": "splent_io/splent_feature_admin@v1.6.0",
+      "extensible": {
+        "services": [
+          "AdminService"
+        ],
+        "templates": [
+          "admin/dashboard.html",
+          "admin/delete.html",
+          "admin/error.html",
+          "admin/form.html",
+          "admin/list.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "layout.body_start",
+          "layout.head.css"
+        ],
+        "routes": true
+      }
+    },
+    "splent_feature_apikeys": {
+      "entry": "splent_io/splent_feature_apikeys@v0.2.1",
+      "extensible": {
+        "services": [
+          "ApiTokenService"
+        ],
+        "templates": [
+          "apikeys/created.html",
+          "apikeys/index.html",
+          "apikeys/new.html",
+          "hooks/sidebar_tokens.html"
+        ],
+        "models": [
+          "ApiToken"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": true
+      }
+    },
+    "splent_feature_spl_registry": {
+      "entry": "splent_io/splent_feature_spl_registry@v0.3.0",
+      "extensible": {
+        "services": [
+          "SplRegistryService"
+        ],
+        "templates": [
+          "spl_registry/detail.html",
+          "spl_registry/not_found.html"
+        ],
+        "models": [
+          "Spl",
+          "SplKeyCall",
+          "SplRelease"
+        ],
+        "hooks": [],
+        "routes": true
+      }
+    }
+  }
+}

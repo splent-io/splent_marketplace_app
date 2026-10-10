@@ -1,0 +1,10 @@
+[spl]
+name = "marketplace_spl"
+description = ""
+
+[spl.uvl]
+mirror = "uvlhub.io"
+doi = "10.5281/zenodo.21610309"
+concept_doi = ""
+version = ""
+file = "marketplace_spl.uvl"
