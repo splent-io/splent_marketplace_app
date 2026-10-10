@@ -4,15 +4,13 @@ services:
     image: splent_marketplace_app:latest
     container_name: splent_marketplace_app_web_deploy
     env_file:
-      - ./.env.deploy
+      - ../deploy/.env
     ports:
-      # Host interface for the published web port, taken from
-      # SPLENT_WEB_BIND_HOST in .env.deploy (marked user-tunable there, so
-      # product:deploy keeps whatever you set). It falls back to 0.0.0.0, all
-      # interfaces, when the variable is absent, which matches the historical
-      # behaviour. 127.0.0.1 is the right value when a proxy on the host
-      # terminates TLS and forwards traffic to loopback.
-      - "${SPLENT_WEB_BIND_HOST:-0.0.0.0}:5818:5000"
+      # Host interface and port for the web app, from SPLENT_WEB_BIND_HOST
+      # and SPLENT_WEB_PORT in deploy/.env. Every interface by default;
+      # 127.0.0.1 is the right value when a proxy on the host terminates TLS
+      # and forwards traffic to loopback.
+      - "${SPLENT_WEB_BIND_HOST:-0.0.0.0}:${SPLENT_WEB_PORT:-5818}:5000"
     volumes:
       # Uploaded and generated files live inside the container and are lost
       # on every redeploy unless they are kept on named volumes.
@@ -33,16 +31,13 @@ services:
     image: mariadb:11.4
     container_name: splent_marketplace_app_db_deploy
     env_file:
-      - ./.env.deploy
+      - ../deploy/.env
     command: --default-authentication-plugin=mysql_native_password
     ports:
-      # Host interface for the published database port, taken from
-      # SPLENT_DB_BIND_HOST in .env.deploy (marked user-tunable there). It
-      # falls back to 0.0.0.0 when the variable is absent, matching the
-      # historical behaviour. 127.0.0.1 keeps the database reachable from the
-      # host itself only. The compose network already connects the web
-      # container to it, so the published port is for host-side tooling.
-      - "${SPLENT_DB_BIND_HOST:-0.0.0.0}:33878:3306"
+      # The web container reaches the database over the project network, so
+      # this port only serves tooling on the host itself, and it is published
+      # on loopback unless SPLENT_DB_BIND_HOST in deploy/.env says otherwise.
+      - "${SPLENT_DB_BIND_HOST:-127.0.0.1}:${SPLENT_DB_PORT:-33878}:3306"
     volumes:
       - splent_marketplace_app_db_deploy_data:/var/lib/mysql
     healthcheck:

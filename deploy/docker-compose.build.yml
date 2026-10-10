@@ -1,0 +1,9 @@
+services:
+  splent_marketplace_app_web_deploy:
+    image: splent_marketplace_app:0.2.1
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.splent_marketplace_app.prod
+      args:
+        SPLENT_FORGE_HOST: git.splent.io
+        SPLENT_FORGE_SSH_PORT: '2223'

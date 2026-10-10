@@ -17,9 +17,9 @@ SPLENT tooling repositories.
 
 ```bash
 mkdir splent_workspace && cd splent_workspace
-git clone https://github.com/diverso-lab/splent_framework.git
-git clone https://github.com/diverso-lab/splent_cli.git
-git clone https://github.com/splent-io/splent_marketplace_app.git
+git clone https://git.splent.io/splent-io/splent_framework.git
+git clone https://git.splent.io/splent-io/splent_cli.git
+git clone https://git.splent.io/splent-io/splent_marketplace_app.git
 ```
 
 Those three are all you need to run the product. The variability model this
@@ -62,6 +62,23 @@ splent db:seed -y             # load demo data, optional
 The first derive downloads images and compiles assets, so give it a few minutes.
 When it finishes the app is served at <http://localhost:5818>, and
 `splent product:port` prints that URL again whenever you need it.
+
+## Run it on a server
+
+A server needs Docker with the Compose plugin and a clone of this repository.
+It needs no workspace and no SPLENT CLI. Everything it runs is in `deploy/`,
+which `splent product:build` writes and this repository versions.
+
+```bash
+git clone https://git.splent.io/splent-io/splent_marketplace_app.git
+cd splent_marketplace_app/deploy
+cp .env.example .env      # fill in the required values
+docker compose up -d
+```
+
+`docker compose up` refuses to start until every required value in `.env` is
+set, and names the one that is missing. `deploy/README.md` lists them, and says
+how to upgrade.
 
 ## Everyday commands
 

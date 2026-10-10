@@ -1,0 +1,30 @@
+features
+	marketplace_spl
+		mandatory
+			theme {org 'splent-io', package 'splent_feature_theme'}
+			settings {org 'splent-io', package 'splent_feature_settings'}
+			auth {org 'splent-io', package 'splent_feature_auth'}
+			marketplace {org 'splent-io', package 'splent_feature_marketplace'}
+			session
+				alternative
+					session_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}
+					session_redis {org 'splent-io', package 'splent_feature_session_redis'}
+		optional
+			configurator {org 'splent-io', package 'splent_feature_configurator'}
+			admin {org 'splent-io', package 'splent_feature_admin'}
+			mail {org 'splent-io', package 'splent_feature_mail'}
+			signup {org 'splent-io', package 'splent_feature_signup'}
+			redis {org 'splent-io', package 'splent_feature_redis'}
+			skin_store {org 'splent-io', package 'splent_feature_skin_store'}
+			apikeys {org 'splent-io', package 'splent_feature_apikeys'}
+			spl_registry {org 'splent-io', package 'splent_feature_spl_registry'}
+			autodeploy {org 'splent-io', package 'splent_feature_autodeploy'}
+constraints
+	apikeys => auth
+	spl_registry => apikeys
+	signup => auth
+	admin => auth
+	theme => settings
+	session_redis => redis
+	spl_registry => auth
+	autodeploy => admin

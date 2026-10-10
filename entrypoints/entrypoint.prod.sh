@@ -47,17 +47,8 @@ run_step () {
   echo "  ok [$step]"
 }
 
-# ---------------------------------------------------------------------------
-# Ensure the framework's dotenv loader picks up deploy vars, not dev vars.
-# The Docker container already has the correct env vars from env_file;
-# this syncs the on-disk .env so load_dotenv(override=True) is harmless.
-# ---------------------------------------------------------------------------
-ENV_DEPLOY="/workspace/splent_marketplace_app/docker/.env.deploy"
-ENV_FILE="/workspace/splent_marketplace_app/docker/.env"
-if [ -f "$ENV_DEPLOY" ]; then
-  cp "$ENV_DEPLOY" "$ENV_FILE"
-  echo "  synced .env.deploy -> .env"
-fi
+# The container's settings are its environment, which the deploy bundle hands
+# it from deploy/.env (env_file). The image carries no env file of its own.
 
 # ---------------------------------------------------------------------------
 # MAIN STARTUP SEQUENCE
