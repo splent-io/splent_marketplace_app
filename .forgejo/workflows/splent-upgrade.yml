@@ -24,6 +24,8 @@ jobs:
       SPLENT_FORGE_HOST: git.splent.io
       SPLENT_FORGE_TOKEN: ""
       GITHUB_TOKEN: ""
+      # The runner has no SSH key, so clones go straight to HTTPS.
+      SPLENT_CLONE_TRANSPORT: https
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +36,7 @@ jobs:
           python-version: "3.13"
 
       - name: Install the SPLENT CLI
-        run: pip install --quiet --upgrade splent_cli splent_framework
+        run: pip install --quiet --upgrade "splent_cli[uvl]" splent_framework
 
       - name: Upgrade the pinned features
         run: |
