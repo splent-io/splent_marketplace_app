@@ -58,6 +58,18 @@ RUN if [ -d splent_marketplace_app/docker/spl ]; then \
 
 ENV PIP_ROOT_USER_ACTION=ignore
 
+# Every third-party package at the version docker/requirements.lock pins, as
+# a constraint on every pip install below, so a clone of a release builds the
+# set the release built. splent product:build and product:release write the
+# lock by building with SPLENT_FRESH_LOCK=1, which resolves without it.
+ARG SPLENT_FRESH_LOCK=""
+RUN if [ -n "$SPLENT_FRESH_LOCK" ] || [ ! -f splent_marketplace_app/docker/requirements.lock ]; then \
+        : > /tmp/constraints.txt; \
+    else \
+        cp splent_marketplace_app/docker/requirements.lock /tmp/constraints.txt; \
+    fi
+ENV PIP_CONSTRAINT=/tmp/constraints.txt
+
 # The framework, the CLI and the WSGI server, at the versions splent
 # product:build wrote down. Both are always released versions: a release of
 # the product refuses one PyPI does not serve.
@@ -126,11 +138,21 @@ ENV SPLENT_APP=splent_marketplace_app
 ENV WORKING_DIR=/workspace
 ENV SPLENT_CONTAINER=product
 
+# The user the app runs as. The image keeps root as its user so the entrypoint
+# can hand the named volumes to this one before it drops to it: see
+# entrypoints/entrypoint.prod.sh.
+RUN groupadd --system --gid 10001 splent \
+    && useradd --system --uid 10001 --gid splent --create-home \
+        --home-dir /home/splent --shell /usr/sbin/nologin splent \
+    && mkdir -p /var/log/splent \
+    && chown splent:splent /var/log/splent
+
 # Copy installed Python packages from builder
 COPY --from=builder /usr/local/lib/python3.13/site-packages /usr/local/lib/python3.13/site-packages
 COPY --from=builder /usr/local/bin /usr/local/bin
 
-# Copy product source (includes compiled assets, templates, migrations, entrypoints)
-COPY --from=builder /workspace/ /workspace/
+# Copy product source (includes compiled assets, templates, migrations,
+# entrypoints), owned by the app user, which writes its state file there.
+COPY --from=builder --chown=splent:splent /workspace/ /workspace/
 
 EXPOSE 5000

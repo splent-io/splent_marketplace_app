@@ -69,6 +69,7 @@ splent.manifest.json
 # Versioned on purpose, although product:build writes them: a clean clone
 # deploys with git and docker alone, and builds the same image a release
 # published. deploy/ is the bundle a host runs. docker/requirements.prod.txt,
-# splent.contracts.json and docker/spl/ pin what the image installs and reads.
+# docker/requirements.lock, splent.contracts.json and docker/spl/ pin what the
+# image installs and reads.
 # When a build changes them, commit the diff.
 *.log
