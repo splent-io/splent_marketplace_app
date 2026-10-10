@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_marketplace_app"
-version = "0.2.1"
+version = "0.2.2"
 description = "splent_marketplace_app is an app built with SPLENT (https://www.splent.io)"
 readme = "README.md"
 requires-python = ">=3.13"
