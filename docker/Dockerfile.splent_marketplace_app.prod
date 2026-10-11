@@ -6,10 +6,11 @@
 #
 # Everything the image needs besides the product's own code comes from PyPI,
 # at versions the repository pins: the framework and the CLI in
-# docker/requirements.prod.txt, every feature in pyproject.toml. splent
-# product:build writes both pins, and the two files beside them the image
-# reads, splent.contracts.json and docker/spl/. A clone of the repository
-# builds the same image a release published.
+# [tool.splent.runtime] and every feature in [tool.splent] of pyproject.toml,
+# every third-party package in docker/requirements.lock. splent product:build
+# writes those pins, and the two files the image reads, splent.contracts.json
+# and docker/spl/. A clone of the repository builds the same image a release
+# published.
 
 # ── Stage 1: Builder ─────────────────────────────────────────────────────────
 # Both stages on the same Debian release, so the packages the builder compiles
@@ -70,14 +71,17 @@ RUN if [ -n "$SPLENT_FRESH_LOCK" ] || [ ! -f splent_marketplace_app/docker/requi
     fi
 ENV PIP_CONSTRAINT=/tmp/constraints.txt
 
-# The framework, the CLI and the WSGI server, at the versions splent
-# product:build wrote down. Both are always released versions: a release of
-# the product refuses one PyPI does not serve.
-RUN test -f splent_marketplace_app/docker/requirements.prod.txt || { \
-        echo "docker/requirements.prod.txt is missing. Run splent product:build."; \
-        exit 1; \
-    }
-RUN pip install --no-cache-dir -r splent_marketplace_app/docker/requirements.prod.txt
+# The framework, the CLI and the WSGI server, at the versions
+# [tool.splent.runtime] in pyproject.toml pins (a bare version means exactly
+# that version). splent product:build keeps the framework and the CLI at the
+# versions the product is built with, and a release of the product refuses
+# one PyPI does not serve.
+RUN python -c "import sys, tomllib; \
+runtime = tomllib.load(open('splent_marketplace_app/pyproject.toml', 'rb')).get('tool', {}).get('splent', {}).get('runtime') \
+    or sys.exit('[tool.splent.runtime] is missing from pyproject.toml. Run splent product:build.'); \
+print('\\n'.join(name + ('==' + str(spec) if str(spec)[:1].isdigit() else str(spec)) for name, spec in runtime.items()))" \
+        > /tmp/runtime.txt \
+    && pip install --no-cache-dir -r /tmp/runtime.txt
 RUN pip install --no-cache-dir ./splent_marketplace_app
 
 # Install the features with pip, from PyPI. This is the ONLY place features are

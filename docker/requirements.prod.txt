@@ -1,6 +1,0 @@
-# What the production image installs from PyPI besides the features,
-# which pyproject.toml pins. Written by splent product:build from the
-# framework and the CLI this product was built with. Do not edit it.
-splent_framework==1.18.1
-splent_cli==1.32.0
-gunicorn>=23,<24
