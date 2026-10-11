@@ -25,7 +25,6 @@ core = [
 [tool.splent]
 cli_version = "1.14.0"
 features = [
-    "splent_io/splent_feature_theme@v0.13.1",
     "splent_io/splent_feature_settings@v0.4.2",
     "splent_io/splent_feature_auth@v1.19.2",
     "splent_io/splent_feature_session_filesystem@v1.2.0",
@@ -37,6 +36,7 @@ features = [
     "splent_io/splent_feature_apikeys@v0.2.1",
     "splent_io/splent_feature_spl_registry@v0.5.0",
     "splent_io/splent_feature_autodeploy@v0.1.1",
+    "splent_io/splent_feature_theme@v0.13.2",
 ]
 features_dev = []
 features_prod = []
