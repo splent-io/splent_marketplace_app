@@ -27,7 +27,7 @@ services:
     command: [ "tail", "-f", "/dev/null" ]
 
   splent_marketplace_app_db:
-    image: mariadb:11.4
+    image: mariadb:11.4.13@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
     container_name: splent_marketplace_app_db
     env_file:
       - /workspace/splent_marketplace_app/docker/.env
@@ -46,13 +46,13 @@ services:
       - splent_network
 
   splent_marketplace_app_selenium_hub:
-    image: selenium/hub:latest
+    image: selenium/hub:4.52.0-20261101@sha256:454867753dae49cdaeaccc398bc648e9817ba29178b459cf004bd84fb60d6e93
     container_name: splent_marketplace_app_selenium_hub
     networks:
       - splent_network
 
   splent_marketplace_app_selenium_chrome:
-    image: selenium/node-chrome:latest
+    image: selenium/node-chrome:4.52.0-20261101@sha256:faf10f796364a535fdb4e5aa5101c9300482788ccc0935258fc76f92f21b4196
     container_name: splent_marketplace_app_selenium_chrome
     shm_size: 2gb
     environment:
@@ -65,7 +65,7 @@ services:
       - splent_network
 
   splent_marketplace_app_selenium_firefox:
-    image: selenium/node-firefox:latest
+    image: selenium/node-firefox:4.52.0-20261101@sha256:78ff2af4e0a66bb253d7a49c365937b50dae3a4211534d3fa4db6d66e19b6f22
     container_name: splent_marketplace_app_selenium_firefox
     shm_size: 2gb
     environment:

@@ -39,7 +39,7 @@ services:
       retries: 3
       start_period: 180s
   splent_marketplace_app_db_deploy:
-    image: mariadb:11.4
+    image: mariadb:11.4.13@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
     container_name: splent_marketplace_app_db_deploy
     env_file:
     - .env
@@ -91,6 +91,7 @@ services:
       retries: 3
       start_period: 10s
     image: splent/splent_feature_autodeploy:latest
+    pull_policy: build
 volumes:
   splent_marketplace_app_db_deploy_data: null
   splent_marketplace_app_web_deploy_uploads: null
