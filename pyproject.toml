@@ -76,7 +76,7 @@ BABEL_DEFAULT_LOCALE = "en"
 BABEL_SUPPORTED_LOCALES = "en,es"
 
 [tool.splent.runtime]
-splent_framework = "1.32.1"
+splent_framework = "1.33.0"
 splent_cli = "1.62.1"
 gunicorn = ">=23,<24"
 
