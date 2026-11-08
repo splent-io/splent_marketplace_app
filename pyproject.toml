@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_marketplace_app"
-version = "0.3.1"
+version = "0.3.2"
 description = "splent_marketplace_app is an app built with SPLENT (https://www.splent.io)"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -76,8 +76,8 @@ BABEL_DEFAULT_LOCALE = "en"
 BABEL_SUPPORTED_LOCALES = "en,es"
 
 [tool.splent.runtime]
-splent_framework = "1.32.0"
-splent_cli = "1.62.0"
+splent_framework = "1.32.1"
+splent_cli = "1.62.1"
 gunicorn = ">=23,<24"
 
 [tool.setuptools.package-dir]
