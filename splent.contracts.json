@@ -310,7 +310,7 @@
       }
     },
     "splent_feature_spl_registry": {
-      "entry": "splent_io/splent_feature_spl_registry@v0.6.0",
+      "entry": "splent_io/splent_feature_spl_registry@v0.6.1",
       "extensible": {
         "services": [
           "SplRegistryService"
