@@ -32,8 +32,10 @@ services:
       - CMD
       - python3
       - -c
-      - import http.client as h; c = h.HTTPConnection('127.0.0.1', 5000, timeout=4);
-        c.request('GET', '/'); raise SystemExit(c.getresponse().status >= 500)
+      - "import http.client as h\ndef status(path):\n    c = h.HTTPConnection('127.0.0.1',\
+        \ 5000, timeout=4)\n    c.request('GET', path)\n    return c.getresponse().status\n\
+        ready = status('/readyz')\nok = ready == 200 if ready in (200, 503) else status('/')\
+        \ < 500\nraise SystemExit(not ok)\n"
       interval: 30s
       timeout: 5s
       retries: 3
@@ -75,6 +77,11 @@ services:
     - AUTODEPLOY_WINDOW=${AUTODEPLOY_WINDOW:-}
     - AUTODEPLOY_HEALTH_TIMEOUT=${AUTODEPLOY_HEALTH_TIMEOUT:-600}
     - AUTODEPLOY_KEEP_BACKUPS=${AUTODEPLOY_KEEP_BACKUPS:-5}
+    - AUTODEPLOY_MIGRATE_COMMAND=${AUTODEPLOY_MIGRATE_COMMAND:-splent db:upgrade}
+    - AUTODEPLOY_READY_PATH=${AUTODEPLOY_READY_PATH:-/readyz}
+    - AUTODEPLOY_WEB_PORT=${AUTODEPLOY_WEB_PORT:-5000}
+    - AUTODEPLOY_BACKUP_COMMAND=${AUTODEPLOY_BACKUP_COMMAND:-auto}
+    - AUTODEPLOY_APP_USER=${AUTODEPLOY_APP_USER:-splent}
     - AUTODEPLOY_WEB_CONTAINER=${AUTODEPLOY_WEB_CONTAINER:-}
     - AUTODEPLOY_DB_CONTAINER=${AUTODEPLOY_DB_CONTAINER:-}
     - AUTODEPLOY_REGISTRY_USER=${AUTODEPLOY_REGISTRY_USER:-}

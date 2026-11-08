@@ -1,17 +1,5 @@
 #!/bin/bash
 
-# ---------------------------------------------------------------------------
-# Creative Commons CC BY 4.0 - SPLENT - Diverso Lab
-# ---------------------------------------------------------------------------
-# This script is licensed under the Creative Commons Attribution 4.0 
-# International License. You are free to share and adapt the material 
-# as long as appropriate credit is given, a link to the license is provided, 
-# and you indicate if changes were made.
-#
-# For more details, visit:
-# https://creativecommons.org/licenses/by/4.0/
-# ---------------------------------------------------------------------------
-
 set -e
 
 echo ""
@@ -23,6 +11,18 @@ if [ ! -d "$PRODUCT_DIR/node_modules/.bin" ]; then
     cd "$PRODUCT_DIR" && npm install --no-audit --no-fund --no-update-notifier
 fi
 
-splent feature:compile --watch
+# webpack writes each feature's bundle into its copy, so it runs as the
+# workspace's owner, as the app does (05_0_start_app_dev.sh).
+as_owner=()
+owner_uid="$(stat -c %u /workspace)"
+owner_gid="$(stat -c %g /workspace)"
+if [ "$(id -u)" = 0 ] && [ "$owner_uid" != 0 ] && command -v setpriv >/dev/null; then
+    home="/tmp/splent-home-$owner_uid"
+    mkdir -p "$home" && chown "$owner_uid:$owner_gid" "$home"
+    as_owner=(setpriv --reuid="$owner_uid" --regid="$owner_gid" --clear-groups
+              env HOME="$home" USER=splent LOGNAME=splent)
+fi
+
+"${as_owner[@]}" splent feature:compile --watch
 
 echo ""

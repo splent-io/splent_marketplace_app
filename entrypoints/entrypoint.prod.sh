@@ -1,13 +1,5 @@
 #!/bin/bash
 
-# ---------------------------------------------------------------------------
-# Creative Commons CC BY 4.0 - SPLENT - Diverso Lab
-# ---------------------------------------------------------------------------
-# This script is licensed under the Creative Commons Attribution 4.0 
-# International License.
-# https://creativecommons.org/licenses/by/4.0/
-# ---------------------------------------------------------------------------
-
 set -Eeuo pipefail
 
 # ---------------------------------------------------------------------------
@@ -49,6 +41,8 @@ run_step () {
   local step="$1"
   local script="$2"
 
+  local started=$SECONDS
+
   echo ""
   echo "  [$step]"
   bash "$script"
@@ -57,7 +51,7 @@ run_step () {
   echo "  FAIL [$step] (rc=$rc)"
   exit $rc
   fi
-  echo "  ok [$step]"
+  echo "  ok [$step] ($((SECONDS - started))s)"
 }
 
 # The container's settings are its environment, which the deploy bundle hands

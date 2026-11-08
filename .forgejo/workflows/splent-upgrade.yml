@@ -1,4 +1,8 @@
-# Written by splent (product:create, product:sync-template --ci).
+# splent-generated sha256 0d401d18b0d6a2f9a8285eaa90f9ed9097696e25594eeff082538c9b90f6b34b
+# Written by splent (product:create, product:sync-template --ci). While
+# it stays as written, which the line above records, the commands that
+# change the product's features rewrite it. Once edited it is left
+# alone, and product:sync-template --ci shows and applies the difference.
 #
 # On a schedule the pinned features are compared with what the forge and PyPI
 # serve. When pip finds newer releases that install together, keep every
@@ -35,8 +39,15 @@ jobs:
         with:
           python-version: "3.13"
 
+      # uv applies the overrides the CLI declares, which pip has no way to:
+      # flamapy-sat pins a python-sat with no wheel for Python 3.13, and pip
+      # compiled it for two minutes. The later steps find uv too.
       - name: Install the SPLENT CLI
-        run: pip install --quiet --upgrade "splent_cli[uvl]" splent_framework
+        run: |
+          pip install --quiet uv
+          overrides="$(mktemp)"
+          printf '%s\n' 'python-sat>=1.8.dev19' > "$overrides"
+          uv pip install --system --quiet --upgrade --overrides "$overrides" "splent_cli[uvl]" splent_framework
 
       - name: Upgrade the pinned features
         run: |
