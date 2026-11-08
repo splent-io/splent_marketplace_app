@@ -65,7 +65,7 @@
       }
     },
     "splent_feature_skin_store": {
-      "entry": "splent_io/splent_feature_skin_store@v0.4.0",
+      "entry": "splent_io/splent_feature_skin_store@v0.4.1",
       "extensible": {
         "services": [],
         "templates": [],
