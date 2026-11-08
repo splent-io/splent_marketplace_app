@@ -1,14 +1,14 @@
 # Every third-party package the production image installs, at the version
 # the last build resolved. Written by splent product:build and
 # product:release from the image itself. Do not edit it.
-alembic==1.20.0
+alembic==1.20.1
 babel==2.18.0
 blinker==1.9.0
 cachelib==0.17.0
-certifi==2026.7.22
+certifi==2026.10.23
 charset-normalizer==3.5.2
 click==8.1.8
-dnspython==2.9.0
+dnspython==2.9.2
 email-validator==2.3.0
 flask-babel==4.0.0
 Flask-Login==0.6.3
@@ -45,4 +45,4 @@ tomli_w==1.2.0
 typing_extensions==4.16.0
 urllib3==2.8.0
 Werkzeug==3.1.9
-WTForms==3.2.2
+WTForms==3.3.2

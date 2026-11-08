@@ -28,5 +28,3 @@ constraints
 	session_redis => redis
 	spl_registry => auth
 	autodeploy => admin
-	autodeploy => auth
-	skin_store => theme
