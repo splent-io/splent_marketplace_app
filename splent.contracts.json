@@ -310,7 +310,7 @@
       }
     },
     "splent_feature_spl_registry": {
-      "entry": "splent_io/splent_feature_spl_registry@v0.7.0",
+      "entry": "splent_io/splent_feature_spl_registry@v0.8.0",
       "extensible": {
         "services": [
           "FeatureListingService",
@@ -406,9 +406,9 @@
         "SPL_REGISTRY_MAX_SPLS_PER_USER": {
           "type": "int",
           "bind": "deploy",
-          "default": 5,
+          "default": 0,
           "min": 0,
-          "help": "Product lines one developer may own."
+          "help": "Product lines one developer may own; 0 is no limit."
         },
         "SPL_REGISTRY_MAX_FEATURES_PER_USER": {
           "type": "int",
