@@ -6,7 +6,7 @@ alembic==1.20.1
 antlr4-python3-runtime==4.13.1
 babel==2.18.0
 blinker==1.9.0
-cachelib==0.17.0
+cachelib==0.17.2
 certifi==2026.10.23
 charset-normalizer==3.5.2
 click==8.1.8
@@ -30,9 +30,9 @@ itsdangerous==2.2.0
 Jinja2==3.1.6
 linkify-it-py==2.2.0
 Mako==1.4.3
-markdown-it-py==4.2.0
+markdown-it-py==4.3.0
 MarkupSafe==3.0.4
-mdit-py-plugins==0.6.1
+mdit-py-plugins==0.7.0
 mdurl==0.1.2
 msgspec==0.22.0
 nh3==0.3.7
@@ -41,7 +41,7 @@ psutil==6.1.1
 Pygments==2.21.0
 PyMySQL==1.1.1
 python-dotenv==1.0.1
-python-sat==1.9.dev21
+python-sat==1.9.dev22
 pytz==2024.2
 PyYAML==6.0.3
 redis==5.2.1
