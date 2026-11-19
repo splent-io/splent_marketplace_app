@@ -1,4 +1,4 @@
-# splent-generated sha256 c37235599c44b678d8771fd517a9cbcff518317692c4d40a8e599c14fded7972
+# splent-generated sha256 e8c96dcc2656bd51931495c5b62f77ef1d81b36a31c1f913df7e416379876cd7
 # Written by splent (product:create, product:sync-template --ci). While
 # it stays as written, which the line above records, the commands that
 # change the product's features rewrite it. Once edited it is left
@@ -196,9 +196,12 @@ jobs:
 
       # The framework and CLI versions [tool.splent.runtime] pins, as the
       # production image installs them, with the framework's dev extra for
-      # pytest. Third-party packages follow docker/requirements.lock.
+      # pytest. Third-party packages follow docker/requirements.lock. uv is
+      # installed first, outside the lock: feature:pip-install installs the
+      # features with it, because only uv applies docker/requirements.overrides.
       - name: Install what the product runs
         run: |
+          pip install --quiet uv
           lock=splent_marketplace_app/docker/requirements.lock
           if [ -f "$lock" ]; then export PIP_CONSTRAINT="$PWD/$lock"; fi
           python3 - <<'PY' > runtime.txt
