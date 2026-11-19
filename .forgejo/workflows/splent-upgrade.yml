@@ -1,4 +1,4 @@
-# splent-generated sha256 0d401d18b0d6a2f9a8285eaa90f9ed9097696e25594eeff082538c9b90f6b34b
+# splent-generated sha256 41d85edc73cebecf8b122d25cbaea1cb74720dfc2e44112b3d93d907c41f8754
 # Written by splent (product:create, product:sync-template --ci). While
 # it stays as written, which the line above records, the commands that
 # change the product's features rewrite it. Once edited it is left
@@ -94,3 +94,16 @@ jobs:
             --data @pr.json \
             "https://git.splent.io/api/v1/repos/${GITHUB_REPOSITORY}/pulls" \
             || echo "The branch is pushed. A pull request for it is already open, or the token cannot open one."
+
+  # A schedule nobody watches fails in silence. While it fails an issue
+  # stays open on the product's repository, and the first run that passes
+  # closes it.
+  alert:
+    needs: [upgrade]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: https://git.splent.io/splent-io/splent_ci_alert@v1
+        with:
+          needs: ${{ toJSON(needs) }}
+

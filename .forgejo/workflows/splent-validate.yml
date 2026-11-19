@@ -1,4 +1,4 @@
-# splent-generated sha256 ddec3258c39433f994e4f6f71f6b8086aec2e1c23d5627932590e76ab8dde92d
+# splent-generated sha256 1af36dbc33b24a0f242a07da3e73a02cf9d1e3adba441c0eee9cd8e66bb8ac80
 # Written by splent (product:create, product:sync-template --ci). While
 # it stays as written, which the line above records, the commands that
 # change the product's features rewrite it. Once edited it is left
@@ -263,3 +263,16 @@ jobs:
 
       - name: Run the features' tests, then the product's own
         run: splent product:test
+
+  # While the workflow fails on main an issue stays open on the product's
+  # repository, so whoever watches it hears of it. The first run that passes
+  # closes it.
+  alert:
+    needs: [validate, lint, test]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: https://git.splent.io/splent-io/splent_ci_alert@v1
+        with:
+          needs: ${{ toJSON(needs) }}
+
