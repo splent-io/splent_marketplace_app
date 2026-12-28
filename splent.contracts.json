@@ -151,7 +151,7 @@
       }
     },
     "splent_feature_skin_store": {
-      "entry": "splent_io/splent_feature_skin_store@v0.6.0",
+      "entry": "splent_io/splent_feature_skin_store@v0.6.1",
       "extensible": {
         "services": [],
         "templates": [],
@@ -195,7 +195,7 @@
       }
     },
     "splent_feature_marketplace": {
-      "entry": "splent_io/splent_feature_marketplace@v0.8.0",
+      "entry": "splent_io/splent_feature_marketplace@v0.8.1",
       "extensible": {
         "services": [
           "MarketplaceService"
