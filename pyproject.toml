@@ -28,7 +28,7 @@ features = [
     "splent_io/splent_feature_session_filesystem@v1.3.0",
     "splent_io/splent_feature_configurator@v0.5.1",
     "splent_io/splent_feature_theme@v0.17.0",
-    "splent_io/splent_feature_skin_store@v0.4.1",
+    "splent_io/splent_feature_skin_store@v0.5.0",
     "splent_io/splent_feature_signup@v0.5.0",
     "splent_io/splent_feature_marketplace@v0.7.0",
     "splent_io/splent_feature_apikeys@v0.12.1",
@@ -76,8 +76,8 @@ BABEL_DEFAULT_LOCALE = "en"
 BABEL_SUPPORTED_LOCALES = "en,es"
 
 [tool.splent.runtime]
-splent_framework = "1.35.0"
-splent_cli = "1.67.0"
+splent_framework = "1.38.0"
+splent_cli = "1.71.2"
 gunicorn = ">=23,<24"
 
 [tool.setuptools.package-dir]

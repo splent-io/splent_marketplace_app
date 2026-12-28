@@ -64,13 +64,100 @@
         }
       }
     },
+    "splent_feature_theme": {
+      "entry": "splent_io/splent_feature_theme@v0.17.0",
+      "extensible": {
+        "services": [],
+        "templates": [
+          "blocks/breadcrumb.html",
+          "blocks/hero.html",
+          "errors/404.html",
+          "errors/500.html",
+          "public_base.html",
+          "theme/admin/appearance.html",
+          "theme/admin/menus.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "layout.body_start",
+          "layout.footer",
+          "layout.head",
+          "layout.hero",
+          "layout.nav",
+          "layout.nav.end",
+          "layout.scripts"
+        ],
+        "routes": true
+      },
+      "config_schema": {
+        "SITE_NAME": {
+          "type": "str",
+          "bind": "runtime",
+          "default": "",
+          "label": "Site name",
+          "help": "What the site calls itself in its header, the browser tab and the footer. Empty falls back to the package name."
+        },
+        "SITE_TAGLINE": {
+          "type": "str",
+          "bind": "runtime",
+          "default": "",
+          "label": "Tagline",
+          "help": "The line under the site's name."
+        },
+        "SITE_BRAND_MODE": {
+          "type": "enum",
+          "bind": "runtime",
+          "default": "both",
+          "label": "Header brand",
+          "choices": [
+            "both",
+            "logo",
+            "text"
+          ]
+        },
+        "SITE_LOGO_SIZE": {
+          "type": "int",
+          "bind": "runtime",
+          "default": 40,
+          "min": 16,
+          "max": 200,
+          "label": "Logo height (px)"
+        },
+        "SITE_LOGO": {
+          "type": "str",
+          "bind": "runtime",
+          "default": "",
+          "label": "Logo",
+          "help": "A path inside the product's static folder, like media/logos/logo.svg. Empty draws no logo."
+        },
+        "THEME_TOKENS": {
+          "type": "map",
+          "bind": "derivation",
+          "default": {},
+          "help": "The palette and fonts over the theme's defaults, token name to CSS value. A token the theme does not have stops the boot."
+        },
+        "SITE_BREADCRUMBS": {
+          "type": "enum",
+          "bind": "runtime",
+          "default": "deep",
+          "label": "Breadcrumbs",
+          "choices": [
+            "deep",
+            "all",
+            "off"
+          ]
+        }
+      }
+    },
     "splent_feature_skin_store": {
-      "entry": "splent_io/splent_feature_skin_store@v0.4.1",
+      "entry": "splent_io/splent_feature_skin_store@v0.5.0",
       "extensible": {
         "services": [],
         "templates": [],
         "models": [],
         "hooks": [
+          "layout.head",
           "layout.nav.end"
         ],
         "routes": true
@@ -487,92 +574,6 @@
           "layout.authenticated_sidebar"
         ],
         "routes": true
-      }
-    },
-    "splent_feature_theme": {
-      "entry": "splent_io/splent_feature_theme@v0.17.0",
-      "extensible": {
-        "services": [],
-        "templates": [
-          "blocks/breadcrumb.html",
-          "blocks/hero.html",
-          "errors/404.html",
-          "errors/500.html",
-          "public_base.html",
-          "theme/admin/appearance.html",
-          "theme/admin/menus.html"
-        ],
-        "models": [],
-        "hooks": [
-          "layout.authenticated_sidebar",
-          "layout.body_start",
-          "layout.footer",
-          "layout.head",
-          "layout.hero",
-          "layout.nav",
-          "layout.nav.end",
-          "layout.scripts"
-        ],
-        "routes": true
-      },
-      "config_schema": {
-        "SITE_NAME": {
-          "type": "str",
-          "bind": "runtime",
-          "default": "",
-          "label": "Site name",
-          "help": "What the site calls itself in its header, the browser tab and the footer. Empty falls back to the package name."
-        },
-        "SITE_TAGLINE": {
-          "type": "str",
-          "bind": "runtime",
-          "default": "",
-          "label": "Tagline",
-          "help": "The line under the site's name."
-        },
-        "SITE_BRAND_MODE": {
-          "type": "enum",
-          "bind": "runtime",
-          "default": "both",
-          "label": "Header brand",
-          "choices": [
-            "both",
-            "logo",
-            "text"
-          ]
-        },
-        "SITE_LOGO_SIZE": {
-          "type": "int",
-          "bind": "runtime",
-          "default": 40,
-          "min": 16,
-          "max": 200,
-          "label": "Logo height (px)"
-        },
-        "SITE_LOGO": {
-          "type": "str",
-          "bind": "runtime",
-          "default": "",
-          "label": "Logo",
-          "help": "A path inside the product's static folder, like media/logos/logo.svg. Empty draws no logo."
-        },
-        "THEME_TOKENS": {
-          "type": "map",
-          "bind": "derivation",
-          "default": {},
-          "help": "The palette and fonts over the theme's defaults, token name to CSS value. A token the theme does not have stops the boot."
-        },
-        "SITE_BREADCRUMBS": {
-          "type": "enum",
-          "bind": "runtime",
-          "default": "deep",
-          "label": "Breadcrumbs",
-          "choices": [
-            "deep",
-            "all",
-            "off"
-          ]
-        }
       }
     },
     "splent_feature_auth": {
