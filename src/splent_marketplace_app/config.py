@@ -26,6 +26,10 @@ class _SiteConfig:
     """
 
     SITE_NAME = "SPLENT Marketplace"
+    # The bar shows the SPLENT logo, as splent.io and docs.splent.io do.
+    SITE_LOGO = "splent_logo.svg"
+    SITE_BRAND_MODE = "logo"
+    SITE_LOGO_SIZE = "28"
     SITE_TAGLINE = (
         "Reusable features and product lines for SPLENT products. "
         "Search, inspect and install with one command."
