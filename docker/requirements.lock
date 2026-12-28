@@ -41,7 +41,7 @@ psutil==6.1.1
 Pygments==2.21.1
 PyMySQL==1.1.1
 python-dotenv==1.0.1
-python-sat==0.1.8.dev17
+python-sat==1.9.dev28
 pytz==2024.2
 PyYAML==6.0.5
 redis==5.2.1
