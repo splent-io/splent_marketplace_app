@@ -26,7 +26,7 @@ core = [
 cli_version = "1.61.0"
 features = [
     "splent_io/splent_feature_session_filesystem@v1.3.0",
-    "splent_io/splent_feature_configurator@v0.5.1",
+    "splent_io/splent_feature_configurator@v0.6.0",
     "splent_io/splent_feature_theme@v0.17.0",
     "splent_io/splent_feature_skin_store@v0.6.1",
     "splent_io/splent_feature_signup@v0.5.0",
