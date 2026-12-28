@@ -151,7 +151,7 @@
       }
     },
     "splent_feature_skin_store": {
-      "entry": "splent_io/splent_feature_skin_store@v0.5.0",
+      "entry": "splent_io/splent_feature_skin_store@v0.6.0",
       "extensible": {
         "services": [],
         "templates": [],
@@ -195,7 +195,7 @@
       }
     },
     "splent_feature_marketplace": {
-      "entry": "splent_io/splent_feature_marketplace@v0.7.0",
+      "entry": "splent_io/splent_feature_marketplace@v0.8.0",
       "extensible": {
         "services": [
           "MarketplaceService"
@@ -203,6 +203,8 @@
         "templates": [
           "marketplace/detail.html",
           "marketplace/index.html",
+          "marketplace/product.html",
+          "marketplace/products.html",
           "marketplace/publish.html",
           "marketplace/spls.html"
         ],
@@ -397,7 +399,7 @@
       }
     },
     "splent_feature_spl_registry": {
-      "entry": "splent_io/splent_feature_spl_registry@v0.8.0",
+      "entry": "splent_io/splent_feature_spl_registry@v0.9.0",
       "extensible": {
         "services": [
           "FeatureListingService",
