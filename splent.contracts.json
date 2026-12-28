@@ -195,7 +195,7 @@
       }
     },
     "splent_feature_marketplace": {
-      "entry": "splent_io/splent_feature_marketplace@v0.8.1",
+      "entry": "splent_io/splent_feature_marketplace@v0.8.2",
       "extensible": {
         "services": [
           "MarketplaceService"
@@ -399,7 +399,7 @@
       }
     },
     "splent_feature_spl_registry": {
-      "entry": "splent_io/splent_feature_spl_registry@v0.9.0",
+      "entry": "splent_io/splent_feature_spl_registry@v0.9.1",
       "extensible": {
         "services": [
           "FeatureListingService",
