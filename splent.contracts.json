@@ -65,7 +65,7 @@
       }
     },
     "splent_feature_theme": {
-      "entry": "splent_io/splent_feature_theme@v0.18.0",
+      "entry": "splent_io/splent_feature_theme@v0.19.0",
       "extensible": {
         "services": [],
         "templates": [
@@ -151,7 +151,7 @@
       }
     },
     "splent_feature_skin_store": {
-      "entry": "splent_io/splent_feature_skin_store@v0.6.1",
+      "entry": "splent_io/splent_feature_skin_store@v0.6.2",
       "extensible": {
         "services": [],
         "templates": [],
@@ -195,7 +195,7 @@
       }
     },
     "splent_feature_marketplace": {
-      "entry": "splent_io/splent_feature_marketplace@v0.9.0",
+      "entry": "splent_io/splent_feature_marketplace@v0.10.0",
       "extensible": {
         "services": [
           "MarketplaceService"
@@ -206,6 +206,7 @@
           "marketplace/product.html",
           "marketplace/products.html",
           "marketplace/publish.html",
+          "marketplace/releases.html",
           "marketplace/spls.html"
         ],
         "models": [],
@@ -413,7 +414,7 @@
       }
     },
     "splent_feature_spl_registry": {
-      "entry": "splent_io/splent_feature_spl_registry@v0.10.0",
+      "entry": "splent_io/splent_feature_spl_registry@v0.11.0",
       "extensible": {
         "services": [
           "FeatureListingService",
@@ -780,7 +781,7 @@
       }
     },
     "splent_feature_admin": {
-      "entry": "splent_io/splent_feature_admin@v1.11.0",
+      "entry": "splent_io/splent_feature_admin@v1.11.1",
       "extensible": {
         "services": [
           "AdminService"
