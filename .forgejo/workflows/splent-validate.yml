@@ -1,4 +1,4 @@
-# splent-generated sha256 321f1b3b12dd0c9a1c9d461a0b6f164fc720fb8be96b5494e6f92e97e1934084
+# splent-generated sha256 2ebd61d88134ef925ec2b133b040f1606e2970e200cc6fc20a48820f6e4d075e
 # Written by splent (product:create, product:sync-template --ci). While
 # it stays as written, which the line above records, the commands that
 # change the product's features rewrite it. Once edited it is left
@@ -84,6 +84,13 @@ jobs:
 
       - name: Generate the deploy artifacts
         run: splent product:build --no-image
+
+      # A tag is a name its publisher can move, so an image run by redis:7.4
+      # or nginx:latest is other bytes on another day, from the same commit.
+      # The step is marked failed when one floats, and the job goes on.
+      - name: Every image the product deploys is pinned by digest
+        continue-on-error: true
+        run: splent check:images --strict
 
       # What the build writes is versioned, so a host deploys from a clone.
       # A change to the features or the configuration that skipped

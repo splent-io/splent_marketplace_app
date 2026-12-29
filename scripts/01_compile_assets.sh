@@ -4,7 +4,7 @@ set -e
 
 echo ""
 
-PRODUCT_DIR="/workspace/${SPLENT_APP:-splent_marketplace_app}"
+PRODUCT_DIR="/workspace/${SPLENT_APP_DIR:-${SPLENT_APP:-splent_marketplace_app}}"
 
 if [ ! -d "$PRODUCT_DIR/node_modules/.bin" ]; then
     echo "    installing npm dependencies..."

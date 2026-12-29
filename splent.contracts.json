@@ -2,7 +2,7 @@
   "format": 1,
   "features": {
     "splent_feature_session_filesystem": {
-      "entry": "splent_io/splent_feature_session_filesystem@v1.3.0",
+      "entry": "splent_io/splent_feature_session_filesystem@v1.3.1",
       "extensible": {
         "services": [],
         "templates": [],
@@ -65,7 +65,7 @@
       }
     },
     "splent_feature_theme": {
-      "entry": "splent_io/splent_feature_theme@v0.17.0",
+      "entry": "splent_io/splent_feature_theme@v0.18.0",
       "extensible": {
         "services": [],
         "templates": [
@@ -164,7 +164,7 @@
       }
     },
     "splent_feature_signup": {
-      "entry": "splent_io/splent_feature_signup@v0.5.0",
+      "entry": "splent_io/splent_feature_signup@v0.7.0",
       "extensible": {
         "services": [],
         "templates": [
@@ -195,7 +195,7 @@
       }
     },
     "splent_feature_marketplace": {
-      "entry": "splent_io/splent_feature_marketplace@v0.8.2",
+      "entry": "splent_io/splent_feature_marketplace@v0.9.0",
       "extensible": {
         "services": [
           "MarketplaceService"
@@ -237,7 +237,7 @@
       }
     },
     "splent_feature_apikeys": {
-      "entry": "splent_io/splent_feature_apikeys@v0.12.1",
+      "entry": "splent_io/splent_feature_apikeys@v0.15.0",
       "extensible": {
         "services": [
           "ApiTokenService"
@@ -396,10 +396,24 @@
           "pattern": "[A-Za-z0-9!#$%&'*+.^_`|~-]+",
           "help": "Request headers besides Authorization: Bearer that carry the raw token."
         }
+      },
+      "schedule": {
+        "notify-expiring": {
+          "command": "notify-expiring",
+          "cron": "40 3 * * *",
+          "timeout": 1800,
+          "help": "Mail the owners of the tokens about to expire."
+        },
+        "purge": {
+          "command": "purge",
+          "cron": "50 3 * * 0",
+          "timeout": 1800,
+          "help": "Delete the tokens revoked or expired long ago."
+        }
       }
     },
     "splent_feature_spl_registry": {
-      "entry": "splent_io/splent_feature_spl_registry@v0.9.1",
+      "entry": "splent_io/splent_feature_spl_registry@v0.10.0",
       "extensible": {
         "services": [
           "FeatureListingService",
@@ -509,7 +523,7 @@
       }
     },
     "splent_feature_autodeploy": {
-      "entry": "splent_io/splent_feature_autodeploy@v0.5.1",
+      "entry": "splent_io/splent_feature_autodeploy@v0.6.0",
       "extensible": {
         "services": [
           "AutodeployService"
@@ -560,7 +574,7 @@
       }
     },
     "splent_feature_settings": {
-      "entry": "splent_io/splent_feature_settings@v0.6.0",
+      "entry": "splent_io/splent_feature_settings@v0.9.0",
       "extensible": {
         "services": [
           "SettingsService"
@@ -579,7 +593,7 @@
       }
     },
     "splent_feature_auth": {
-      "entry": "splent_io/splent_feature_auth@v1.28.0",
+      "entry": "splent_io/splent_feature_auth@v1.30.1",
       "extensible": {
         "services": [
           "AuthenticationService",
@@ -766,7 +780,7 @@
       }
     },
     "splent_feature_admin": {
-      "entry": "splent_io/splent_feature_admin@v1.10.2",
+      "entry": "splent_io/splent_feature_admin@v1.11.0",
       "extensible": {
         "services": [
           "AdminService"

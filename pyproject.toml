@@ -25,18 +25,18 @@ core = [
 [tool.splent]
 cli_version = "1.61.0"
 features = [
-    "splent_io/splent_feature_session_filesystem@v1.3.0",
+    "splent_io/splent_feature_session_filesystem@v1.3.1",
     "splent_io/splent_feature_configurator@v0.6.0",
-    "splent_io/splent_feature_theme@v0.17.0",
+    "splent_io/splent_feature_theme@v0.18.0",
     "splent_io/splent_feature_skin_store@v0.6.1",
-    "splent_io/splent_feature_signup@v0.5.0",
-    "splent_io/splent_feature_marketplace@v0.8.2",
-    "splent_io/splent_feature_apikeys@v0.12.1",
-    "splent_io/splent_feature_spl_registry@v0.9.1",
-    "splent_io/splent_feature_autodeploy@v0.5.1",
-    "splent_io/splent_feature_settings@v0.6.0",
-    "splent_io/splent_feature_auth@v1.28.0",
-    "splent_io/splent_feature_admin@v1.10.2",
+    "splent_io/splent_feature_signup@v0.7.0",
+    "splent_io/splent_feature_marketplace@v0.9.0",
+    "splent_io/splent_feature_apikeys@v0.15.0",
+    "splent_io/splent_feature_spl_registry@v0.10.0",
+    "splent_io/splent_feature_autodeploy@v0.6.0",
+    "splent_io/splent_feature_settings@v0.9.0",
+    "splent_io/splent_feature_auth@v1.30.1",
+    "splent_io/splent_feature_admin@v1.11.0",
 ]
 features_dev = []
 features_prod = []
@@ -76,8 +76,8 @@ BABEL_DEFAULT_LOCALE = "en"
 BABEL_SUPPORTED_LOCALES = "en,es"
 
 [tool.splent.runtime]
-splent_framework = "1.38.0"
-splent_cli = "1.73.0"
+splent_framework = "1.45.0"
+splent_cli = "1.81.0"
 gunicorn = ">=23,<24"
 
 [tool.setuptools.package-dir]
