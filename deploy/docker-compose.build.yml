@@ -1,6 +1,6 @@
 services:
   splent_marketplace_app_web_deploy:
-    image: splent_marketplace_app:0.8.0
+    image: splent_marketplace_app:0.9.0
     build:
       context: ..
       dockerfile: docker/Dockerfile.splent_marketplace_app.prod
