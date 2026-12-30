@@ -23,24 +23,16 @@ core = [
 ]
 
 [tool.splent]
-cli_version = "1.61.0"
-features = [
-    "splent_io/splent_feature_session_filesystem@v1.3.1",
-    "splent_io/splent_feature_configurator@v0.6.0",
-    "splent_io/splent_feature_theme@v0.19.0",
-    "splent_io/splent_feature_skin_store@v0.6.2",
-    "splent_io/splent_feature_signup@v0.7.0",
-    "splent_io/splent_feature_marketplace@v0.10.0",
-    "splent_io/splent_feature_apikeys@v0.15.0",
-    "splent_io/splent_feature_spl_registry@v0.11.0",
-    "splent_io/splent_feature_autodeploy@v0.6.0",
-    "splent_io/splent_feature_settings@v0.9.0",
-    "splent_io/splent_feature_auth@v1.30.1",
-    "splent_io/splent_feature_admin@v1.11.1",
+cli_version = "1.96.1"
+line = "marketplace_spl@1.1.0"
+select = [
+    "session_filesystem",
+    "configurator",
+    "skin_store",
+    "signup",
+    "spl_registry",
+    "autodeploy",
 ]
-features_dev = []
-features_prod = []
-spl = "marketplace_spl"
 
 [tool.splent.layout]
 base_template = "base_template.html"
@@ -61,12 +53,6 @@ channels = ["forge", "docker"]
 registries = ["forge"]
 mirrors = ["dockerhub"]
 
-[tool.splent.spl_model]
-mirror = "uvlhub.io"
-doi = "10.5281/zenodo.23282644"
-concept_doi = ""
-version = "2"
-file = "marketplace_spl.uvl"
 
 [tool.splent.config]
 SITE_NAME = "SPLENT Marketplace"
@@ -75,10 +61,6 @@ AUTH_LOGIN_LAYOUT = "public_base.html"
 BABEL_DEFAULT_LOCALE = "en"
 BABEL_SUPPORTED_LOCALES = "en,es"
 
-[tool.splent.runtime]
-splent_framework = "1.46.0"
-splent_cli = "1.83.0"
-gunicorn = ">=23,<24"
 
 [tool.setuptools.package-dir]
 "" = "src"
