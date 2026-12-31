@@ -151,7 +151,7 @@
       }
     },
     "splent_feature_skin_store": {
-      "entry": "splent_io/splent_feature_skin_store@v0.6.2",
+      "entry": "splent_io/splent_feature_skin_store@v0.7.0",
       "extensible": {
         "services": [],
         "templates": [],
@@ -164,7 +164,7 @@
       }
     },
     "splent_feature_signup": {
-      "entry": "splent_io/splent_feature_signup@v0.7.1",
+      "entry": "splent_io/splent_feature_signup@v0.8.0",
       "extensible": {
         "services": [],
         "templates": [
@@ -195,7 +195,7 @@
       }
     },
     "splent_feature_marketplace": {
-      "entry": "splent_io/splent_feature_marketplace@v0.10.1",
+      "entry": "splent_io/splent_feature_marketplace@v0.11.0",
       "extensible": {
         "services": [
           "MarketplaceService"
@@ -594,7 +594,7 @@
       }
     },
     "splent_feature_auth": {
-      "entry": "splent_io/splent_feature_auth@v1.30.2",
+      "entry": "splent_io/splent_feature_auth@v1.31.0",
       "extensible": {
         "services": [
           "AuthenticationService",
