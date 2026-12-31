@@ -41,7 +41,7 @@
       }
     },
     "splent_feature_configurator": {
-      "entry": "splent_io/splent_feature_configurator@v0.6.1",
+      "entry": "splent_io/splent_feature_configurator@v0.6.2",
       "extensible": {
         "services": [
           "ConfiguratorService"
@@ -195,7 +195,7 @@
       }
     },
     "splent_feature_marketplace": {
-      "entry": "splent_io/splent_feature_marketplace@v0.11.0",
+      "entry": "splent_io/splent_feature_marketplace@v0.14.0",
       "extensible": {
         "services": [
           "MarketplaceService"
@@ -414,7 +414,7 @@
       }
     },
     "splent_feature_spl_registry": {
-      "entry": "splent_io/splent_feature_spl_registry@v0.11.3",
+      "entry": "splent_io/splent_feature_spl_registry@v0.12.0",
       "extensible": {
         "services": [
           "FeatureListingService",
