@@ -2,14 +2,14 @@
 
 [line]
 name = "marketplace_spl"
-version = "1.5.0"
+version = "1.6.2"
 date = "2026-12-31"
 repository = "splent-io/splent_spl_marketplace"
 
 [model]
 mirror = "uvlhub.io"
-doi = "10.5281/zenodo.23282644"
-version = "2"
+doi = "10.5281/zenodo.25838316"
+version = "5"
 file = "marketplace_spl.uvl"
 
 [runtime]
@@ -20,6 +20,13 @@ splent_cli = "1.98.0"
 [features.session_filesystem]
 package = "splent_io/splent_feature_session_filesystem"
 version = "v1.3.2"
+
+[features.reset]
+package = "splent_io/splent_feature_reset"
+version = "v2.7.2"
+needs = [
+    "mail",
+]
 
 [features.mail]
 package = "splent_io/splent_feature_mail"
